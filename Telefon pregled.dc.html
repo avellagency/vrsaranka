@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><meta name="design_doc_mode" content="canvas"><style>body{margin:0;background:#e9e4da;font-family:system-ui}a{color:#9A4A31}a:hover{color:#9E2A2B}</style></helmet>
+<section style="padding:48px;display:flex;flex-wrap:wrap;gap:48px">
+<sc-for list="{{ pages }}" as="p" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 18px/1 system-ui">{{ p.label }}</div>
+<div style="width:390px;height:844px;border:12px solid #241D19;border-radius:44px;overflow:hidden;background:#F3EEE4">
+<iframe src="{{ p.src }}" title="{{ p.label }}" style="width:390px;height:844px;border:0;display:block"></iframe>
+</div>
+</div>
+</sc-for>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return { pages: [
+      ['index.html', 'Početna'], ['jelovnik.html', 'Jelovnik'], ['zar-i-tartar.html', 'Žar i tartar'],
+      ['terasa.html', 'Terasa'], ['rezervacija.html', 'Rezervacija'], ['kontakt.html', 'Kontakt']
+    ].map(([src, label]) => ({ src, label })) };
+  }
+}
+</script>
+</body>
+</html>
